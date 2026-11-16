@@ -89,7 +89,8 @@
     "description": "Try on clothing before you buy!",
     "link": "https://tryon-1fd.pages.dev/",
     "tags": [],
-    "technologies": []
+    "technologies": [],
+    "hidden": true
   },
   {
     "title": "Polyfolio",
