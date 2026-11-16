@@ -126,7 +126,8 @@
     "title": "Freelance Work",
     "description": "I have occasionally built static and full-stack web projects on a freelance basis. Please reach out if you're looking for help.",
     "tags": [],
-    "technologies": []
+    "technologies": [],
+    "hidden": true
   },
   {
     "title": "Tetris",
