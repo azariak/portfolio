@@ -112,7 +112,7 @@
   },
   {
     "title": "Lichess Open-Source Contributions",
-    "description": "Improved the UI for toggling chatroom visibility, refined a link to chess videos, and contributed to a patch for a bug that made the chessboard unreadable with transparent backgrounds.",
+    "description": "Some very minor contributions",
     "link": "https://github.com/search?q=repo%3Alichess-org%2Flila+author%3Aazariak&type=issues",
     "tags": [
       "Open source"
