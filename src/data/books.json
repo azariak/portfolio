@@ -86,5 +86,13 @@
     "image": "https://m.media-amazon.com/images/I/71pc8LFoeNL._AC_UF1000,1000_QL80_.jpg",
     "bookWiki": "https://en.wikipedia.org/wiki/IGen_(book)",
     "authorWiki": "https://en.wikipedia.org/wiki/Jean_Twenge"
+  },
+  {
+    "title": "The Three-Body Problem",
+    "author": "Liu Cixin",
+    "description": "A science fiction novel that begins during China's Cultural Revolution and follows humanity's first contact with an alien civilization on the brink of extinction.",
+    "image": "https://upload.wikimedia.org/wikipedia/en/0/0f/Threebody.jpg",
+    "bookWiki": "https://en.wikipedia.org/wiki/The_Three-Body_Problem_(novel)",
+    "authorWiki": "https://en.wikipedia.org/wiki/Liu_Cixin"
   }
 ]
