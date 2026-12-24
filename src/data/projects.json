@@ -36,7 +36,7 @@
   },
   {
     "title": "Socratic Tutor",
-    "description": "A tutoring app that teaches through guided questioning rather than direct answers.",
+    "description": "A tutoring app that teaches through guided questioning rather than direct answers, and creates spaced repetition flashcard decks to help you retain what you learn.",
     "link": "https://socratictutor.azariak.com/",
     "tags": [],
     "technologies": []
