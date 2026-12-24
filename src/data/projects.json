@@ -35,6 +35,13 @@
     "technologies": []
   },
   {
+    "title": "Socratic Tutor",
+    "description": "A tutoring app that teaches through guided questioning rather than direct answers.",
+    "link": "https://socratictutor.azariak.com/",
+    "tags": [],
+    "technologies": []
+  },
+  {
     "title": "TutorFlowAI",
     "description": "An interactive tutoring platform with real-time audio, a Large Language Model (LLM), a chatbot interface, and a digital whiteboard that creates intelligent learning experiences.",
     "link": "https://www.tutorflowai.com/",
@@ -43,7 +50,8 @@
       "HTML/CSS",
       "React",
       "Vite"
-    ]
+    ],
+    "hidden": true
   },
   {
     "title": "WikiSurfer",
