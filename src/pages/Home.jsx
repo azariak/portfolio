@@ -268,7 +268,6 @@ const Home = ({ onOpenArticle }) => {
       <section id="terminal" className="section">
         <div className="section-container">
           <div className="section-label">06 &mdash; Terminal</div>
-          <h2 className="section-heading-sm">Try the interface</h2>
           <p className="section-description">
             Type <code className="inline-code">help</code> for available commands.
             Press <code className="inline-code">/</code> anywhere on the page to jump here.
