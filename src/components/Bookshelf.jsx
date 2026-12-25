@@ -44,7 +44,11 @@ const Bookshelf = () => {
             className="book-spine"
             style={{ '--spine': book.color }}
             onClick={() => open(i)}
+            aria-label={`${book.title} by ${book.author}`}
           >
+            {book.image && (
+              <img className="book-spine-cover" src={book.image} alt="" loading="lazy" />
+            )}
             <span className="book-spine-sheen" aria-hidden="true" />
             <span className="book-spine-title">{book.title}</span>
             <span className="book-spine-divider" aria-hidden="true" />
@@ -65,10 +69,11 @@ const Bookshelf = () => {
             <button className="book-modal-close" onClick={close} aria-label="Close">
               ×
             </button>
-            <div className="book-modal-swatch" style={{ background: active.color }} />
+            {active.image && (
+              <img className="book-modal-cover" src={active.image} alt={active.title} />
+            )}
             <h3 className="book-modal-title">{active.title}</h3>
             <div className="book-modal-author">{active.author}</div>
-            <p className="book-modal-desc">{active.description}</p>
             <div className="book-modal-links">
               {active.bookWiki && (
                 <a

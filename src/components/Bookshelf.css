@@ -1,5 +1,5 @@
 /* ============================================
-   BOOKSHELF — stacked book "spine" rows
+   BOOKSHELF — stacked book "spine" rows that open into covers
    ============================================ */
 .bookshelf {
   display: grid;
@@ -26,6 +26,7 @@
   gap: 3px;
   padding: 0 22px;
   box-sizing: border-box;
+  overflow: hidden;
   background: var(--spine);
   border: none;
   border-radius: 4px;
@@ -35,22 +36,25 @@
     inset 0 3px 6px rgba(255, 255, 255, 0.08),
     inset 0 -2px 4px rgba(0, 0, 0, 0.35),
     0 8px 18px rgba(0, 0, 0, 0.45);
-  transform: translateX(0);
-  transform-origin: left center;
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+  transition:
+    height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
 }
 
+/* Hover: the spine opens downward and the cover slides in on the left */
 .book-spine:hover,
 .book-spine:focus-visible {
-  transform: translateX(10px);
+  height: 150px;
+  padding-left: 124px;
+  outline: none;
   box-shadow:
     inset 0 3px 6px rgba(255, 255, 255, 0.1),
     inset 0 -2px 4px rgba(0, 0, 0, 0.4),
     0 12px 26px rgba(0, 0, 0, 0.55);
-  outline: none;
 }
 
-/* ---- Light mode: soften the vivid spine tones + lighten shadows ---- */
+/* Light mode: soften the vivid spine tones + lighten shadows */
 .light .book-spine {
   background: color-mix(in srgb, var(--spine) 78%, #ffffff);
   box-shadow:
@@ -75,6 +79,13 @@
   top: 6px;
   height: 1px;
   background: rgba(255, 255, 255, 0.15);
+  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.book-spine:hover .book-spine-sheen,
+.book-spine:focus-visible .book-spine-sheen {
+  left: 124px;
 }
 
 .book-spine-title {
@@ -89,6 +100,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  pointer-events: none;
 }
 
 .book-spine-divider {
@@ -106,6 +118,25 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* Cover sits at the left edge of the opened spine */
+.book-spine-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 104px;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease 0.1s;
+  pointer-events: none;
+}
+
+.book-spine:hover .book-spine-cover,
+.book-spine:focus-visible .book-spine-cover {
+  opacity: 1;
 }
 
 /* ============================================
@@ -131,16 +162,18 @@
   background: #1a1710;
   border: 1px solid rgba(201, 169, 110, 0.18);
   border-radius: 6px;
-  max-width: 460px;
+  max-width: 320px;
   width: 100%;
-  padding: 36px 32px;
+  padding: 32px 28px;
+  box-sizing: border-box;
+  text-align: center;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
   animation: bookModalRise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .book-modal-close {
   position: absolute;
-  top: 14px;
+  top: 10px;
   right: 14px;
   background: none;
   border: none;
@@ -155,14 +188,13 @@
   color: #f0ebe2;
 }
 
-.book-modal-swatch {
-  width: 36px;
-  height: 64px;
+.book-modal-cover {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto 20px;
   border-radius: 2px 4px 4px 2px;
-  margin-bottom: 20px;
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.08),
-    0 4px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
 
 .book-modal-title {
@@ -170,7 +202,7 @@
   font-style: italic;
   font-weight: 600;
   color: #f0ebe2;
-  font-size: 1.7rem;
+  font-size: 1.4rem;
   margin: 0 0 6px;
   line-height: 1.2;
 }
@@ -179,19 +211,13 @@
   color: #c9a96e;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
-  margin-bottom: 18px;
-}
-
-.book-modal-desc {
-  color: #b5aa99;
-  font-size: 0.9rem;
-  line-height: 1.65;
-  margin: 0 0 22px;
+  margin-bottom: 20px;
 }
 
 .book-modal-links {
   display: flex;
   gap: 10px;
+  justify-content: center;
   flex-wrap: wrap;
 }
 
@@ -237,11 +263,8 @@
   /* Stack title over author instead of side-by-side */
   .book-spine {
     height: 44px;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 1px;
     padding: 6px 13px 0;   /* nudge the text block up toward the top */
+    gap: 1px;
     border-radius: 3px;
     box-shadow:
       inset 0 2px 4px rgba(255, 255, 255, 0.07),
@@ -250,21 +273,21 @@
   }
   .book-spine:hover,
   .book-spine:focus-visible {
-    transform: translateX(4px);   /* smaller nudge stays well inside the section padding */
+    height: 120px;
+    padding-left: 96px;
   }
   .book-spine-sheen { top: 4px; left: 13px; right: 13px; }
-  .book-spine-divider { display: none; }
+  .book-spine:hover .book-spine-sheen,
+  .book-spine:focus-visible .book-spine-sheen { left: 96px; }
   .book-spine-title {
-    flex: 0 0 auto;
-    max-width: 100%;
     font-size: 12.5px;
     line-height: 1.15;
   }
   .book-spine-author {
-    max-width: 100%;
     font-size: 9px;
     line-height: 1.1;
   }
+  .book-spine-cover { width: 82px; }
 }
 
 /* Very narrow phones — shrink type further so long titles still fit */
