@@ -33,7 +33,10 @@ const Card = ({ title, description, link, image, bookWiki, authorWiki, onLearnMo
   const cardTitle = bookWiki ? createLinkElement(bookWiki, title) : title;
   const cardDescription = authorWiki ? createLinkElement(authorWiki, description) : description;
 
-  const isMobileProject = isMobile && trackingCategory === 'projects' && link;
+  // Project tiles are fully clickable and have no separate "Visit" link:
+  // desktop opens the popup (or the project link when there is no popup),
+  // mobile opens the project link directly.
+  const isProjectTile = trackingCategory === 'projects' && link && !hideLink;
 
   const cardInner = (
     <div
@@ -52,15 +55,32 @@ const Card = ({ title, description, link, image, bookWiki, authorWiki, onLearnMo
           </div>
         )}
         {eyebrow && <span className="card-eyebrow">{eyebrow}</span>}
-        {!hideLink && (isMobileProject
-          ? <span className="card-link learn-more">Visit&nbsp;→</span>
-          : link && createLinkElement(link, 'Visit →', 'card-link learn-more')
-        )}
+        {!hideLink && !isProjectTile && link && createLinkElement(link, 'Visit →', 'card-link learn-more')}
       </div>
     </div>
   );
 
-  if (isMobileProject) {
+  if (isProjectTile && onLearnMoreClick && !isMobile) {
+    const openTile = () => { trackClick(true); onLearnMoreClick(link); };
+    return (
+      <div
+        className="card-tile"
+        role="button"
+        tabIndex={0}
+        onClick={openTile}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTile();
+          }
+        }}
+      >
+        {cardInner}
+      </div>
+    );
+  }
+
+  if (isProjectTile) {
     return (
       <a
         href={link}
