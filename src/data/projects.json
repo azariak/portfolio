@@ -1,7 +1,7 @@
 [
   {
     "title": "The Cost of Scrolling",
-    "description": "A tool to visualize the time humanity spends on social media",
+    "description": "A tool to visualize the time humanity collectively scrolls on social media",
     "link": "https://azariak.github.io/CostOfScrolling/",
     "tags": [
       "5k+ users"
@@ -13,7 +13,7 @@
   },
   {
     "title": "Z Fellows Application Review Dashboard",
-    "description": "A dashboard used by Cory Levy to efficiently review thousands of Z Fellows applications using keyboard shortcuts and trigger emails to applicants",
+    "description": "A dashboard used by Cory Levy to efficiently review thousands of Z Fellows applications using keyboard shortcuts and automatically send emails to applicants",
     "link": "https://azariak.github.io/ZFellowsApplicationReview/",
     "tags": [
       "Freelance"
@@ -36,7 +36,7 @@
   },
   {
     "title": "Hello World",
-    "description": "One on the first projects I built when I was 14, after finishing the HTML course on Codecademy",
+    "description": "One on the first projects I built after finishing an HTML course on Codecademy (I was 14)",
     "link": "https://azariak.com/hello_world/",
     "tags": [],
     "technologies": [
@@ -65,7 +65,7 @@
   },
   {
     "title": "WikiSurfer",
-    "description": "A responsive website leveraging Wikipedia data to showcase thousands of top articles. Built an adaptive interface supporting swipe gestures for navigating the article feed across devices",
+    "description": "A responsive website leveraging Wikipedia data to showcase thousands of top articles",
     "link": "https://azariak.github.io/WikiSurfer/",
     "tags": [],
     "technologies": [
