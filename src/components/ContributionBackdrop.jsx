@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import contributions from '../data/githubContributions.json';
 import './ContributionBackdrop.css';
 
@@ -45,7 +45,18 @@ const total = contributions.contributions.reduce((sum, d) => sum + d.count, 0);
 const first = contributions.contributions[0]?.date;
 const last = contributions.contributions.at(-1)?.date;
 
-const ContributionBackdrop = () => (
+const ContributionBackdrop = () => {
+  const scrollRef = useRef(null);
+
+  // Start scrolled to the far right so the most recent weeks are in view
+  // when the graph overflows (phones).
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+    }
+  }, []);
+
+  return (
   <section className="contribution-panel" aria-label="GitHub contribution activity">
     <header className="contribution-panel__header">
       <a
@@ -58,7 +69,7 @@ const ContributionBackdrop = () => (
       </a>
     </header>
 
-    <div className="contribution-panel__scroll">
+    <div className="contribution-panel__scroll" ref={scrollRef}>
       <div
         className="contribution-panel__months"
         style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
@@ -105,6 +116,7 @@ const ContributionBackdrop = () => (
       </span>
     </footer>
   </section>
-);
+  );
+};
 
 export default ContributionBackdrop;
