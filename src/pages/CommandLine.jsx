@@ -6,6 +6,7 @@ import articlesData from '../data/articles.json';
 import softwareData from '../data/software.json';
 import questionsAndAnswers from '../data/questionsAndAnswers.json';
 import { analytics } from '../utils/analytics';
+import ContributionBackdrop from '../components/ContributionBackdrop';
 
 const CommandLine = () => {
   const [history, setHistory] = useState([]);
@@ -379,6 +380,7 @@ ${softwareData.slice(0, 3).map((s, i) =>
           />
         </div>
       </div>
+      <ContributionBackdrop />
     </div>
   );
 };
