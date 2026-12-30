@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import contributions from '../data/githubContributions.json';
 import './ContributionBackdrop.css';
 
+// GitHub username whose contribution graph is shown in the terminal footer.
 const GITHUB_USER = 'azariak';
 const LEVELS = [0, 1, 2, 3, 4];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
