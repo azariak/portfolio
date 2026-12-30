@@ -1,0 +1,82 @@
+body {
+	font-family: Arial, serif;
+	background-color: #03A9F4;
+}
+	
+h1  {
+    color:white;
+    text-align:center;
+}
+
+a {
+    text-decoration:none;
+	color: blue;
+}
+
+#topbar {
+        background-color: #FF5722;
+	width: 110%;
+        height: 75;
+	padding: 0;
+    }
+
+#blueparagraph {
+    color:#03A9F4;
+    font-size:30px;
+}
+
+    #button {
+      width: 150px;
+      height: 50px;
+      text-align: center;
+      border-radius: 125px;
+      background: #03A9F4;
+      margin:auto;
+      color:white;
+      font-weight:bold;
+      margin-top:15px;
+    }
+
+    #button:hover {
+      width: 150px;
+      height: 50px;
+      text-align: center;
+      border-radius: 125px;
+      background:white;
+      margin:auto;
+      color:#03A9F4;
+      font-weight:bold;
+      margin-top:15px;
+    }
+
+#rocksquare, #rocksquaredefualt, #rocksquarelight, #rocksquare2 {
+    background-color: white;
+    border-radius: 25px;
+    width:350px;
+    height:300px;
+    text-align:center;
+}
+
+
+#rocksquare2 {
+    background-color: white;
+    border-radius: 25px;
+    width:350px;
+    height:300px;
+    margin-top: 50px;
+    margin-right: 50px;
+    text-align:center;
+	float: right;
+}
+
+
+#rocksquare {
+    background-color: white;
+    border-radius: 25px;
+    width:350px;
+    height:300px;
+    margin-top: 50px;
+    margin-left: 50px;
+    text-align:center;
+	float: left;
+}

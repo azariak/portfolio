@@ -1,0 +1,21 @@
+<html>
+  <head>
+        <title>Azaria`s Games</title>
+    <link rel="icon" href="favicon.png" type="image/gif" sizes="16x16">
+    <script type="text/javascript" src="processingJS/processing.js"></script>
+    <script type="text/javascript" src="processingJS/init.js"></script>
+  </head>
+  <body>
+    <h1></h1>
+    <script type="application/processing">
+    noStroke();
+    size(1500, 1500);
+
+draw = function() {
+    fill(mouseX, mouseY, 10);
+    ellipse(mouseX, mouseY, mouseY, mouseX);
+};
+
+    </script><canvas></canvas>
+  </body>
+</html>
